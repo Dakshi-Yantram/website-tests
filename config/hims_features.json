@@ -1,0 +1,1490 @@
+{
+ "note": "screen list read from the hospital frontend on 2026-12-04; refresh with --frontend",
+ "screens": [
+  {
+   "path": "/",
+   "source": "routes/routes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard",
+   "source": "routes/routes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/Managment",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/dischargepatient",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/dischargepatient/:id",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help/contact-us",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help/dashboardInfo",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help/manuals",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help/tickets",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help/tickets/:ticketId",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help/tickets/new-ticket",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/help/videos",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/list",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/list/:id",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/list/:patientId/edit",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/list/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-green/profile",
+   "source": "routes/../routes/emergency/EmergencyGreenRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/Managment",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/dischargepatient",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/dischargepatient/:id",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help/contact-us",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help/dashboardInfo",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help/manuals",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help/tickets",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help/tickets/:ticketId",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help/tickets/new-ticket",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/help/videos",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/list",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/list/:id",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/list/:id/edit",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/list/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-red/profile",
+   "source": "routes/../routes/emergency/EmergencyRedRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/Managment",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/dischargepatient",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/dischargepatient/:id",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help/contact-us",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help/dashboardInfo",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help/manuals",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help/tickets",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help/tickets/:ticketId",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help/tickets/new-ticket",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/help/videos",
+   "source": "routes/../routes/emergency/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/list",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/list/:id",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/list/:patientId/edit",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/list/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/emergency-yellow/profile",
+   "source": "routes/../routes/emergency/EmergencyYellowRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/Managment",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/addpatient",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/addpatient/adult/:ptype",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/addpatient/child/:ptype",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/addpatient/neonate/:ptype",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/alerts",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/alerts/:id",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/dischargepatient",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/dischargepatient/:id",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help/contact-us",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help/dashboardInfo",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help/manuals",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help/tickets",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help/tickets/:ticketId",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help/tickets/new-ticket",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/help/videos",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/list",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/list/:id",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/list/:patientId/edit",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/list/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/inpatient/profile",
+   "source": "routes/../routes/departments/InPatientRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/addpatient",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/addpatient/adult/:ptype",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/opd/addpatient/child/:ptype",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/opd/addpatient/neonate/:ptype",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/opd/followup",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/help",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/help/contact-us",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/help/dashboardInfo",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/help/manuals",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/help/tickets",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/help/tickets/:ticketId",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/opd/help/tickets/new-ticket",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/help/videos",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/list/:id",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/opd/list/:patientId/edit",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/opd/list/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/opd/managment",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/previouspatients",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/opd/profile",
+   "source": "routes/../routes/departments/OpdRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/Managment",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/elective",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/elective/:id",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/ot/elective/:patientId/edit",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/ot/elective/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/ot/emergency",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/emergency/:id",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/ot/emergency/:patientId/edit",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/ot/emergency/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/ot/help",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/help/contact-us",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/help/dashboardInfo",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/help/manuals",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/help/tickets",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/help/tickets/:ticketId",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/ot/help/tickets/new-ticket",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/help/videos",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/ot/profile",
+   "source": "routes/../routes/departments/OTRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/Managment",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/alerts",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help/contact-us",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help/dashboardInfo",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help/manuals",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help/tickets",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help/tickets/:ticketId",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help/tickets/new-ticket",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/help/videos",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/list",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/list/:id",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/pathology/list/:id/tests",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/pathology/list/:id/upload",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/pathology/list/:patientId/edit",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/pathology/orderManagement",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/profile",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/taxInvoice",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/testpricing",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pathology/walkin",
+   "source": "routes/../routes/departments/PathologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/addInventory",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/alerts",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/expenses",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help/contact-us",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help/dashboardInfo",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help/manuals",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help/tickets",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help/tickets/:ticketId",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help/tickets/new-ticket",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/help/videos",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/inStock",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/orderManagement",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/profile",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/sale",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/pharmacy/taxInvoice",
+   "source": "routes/../routes/departments/PharmacyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/Managment",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/alerts",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help/contact-us",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help/dashboardInfo",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help/manuals",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help/tickets",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help/tickets/:ticketId",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help/tickets/new-ticket",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/help/videos",
+   "source": "routes/../routes/departments/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/list",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/list/:id",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/radiology/list/:id/tests",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/radiology/list/:id/upload",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/radiology/list/:patientId/edit",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/radiology/orderManagement",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/profile",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/taxInvoice",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/testpricing",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/radiology/walkin",
+   "source": "routes/../routes/departments/RadiologyRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/emergency",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/emergency/adult/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/emergency/child/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/emergency/neonate/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/ipd",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/ipd/adult/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/ipd/child/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/ipd/neonate/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/opd",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/opd/adult/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/opd/child/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/addPatient/opd/neonate/:ptype",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/alerts",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/appointment",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/appointment/billing",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/appointment/billing/confirmation",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/appointment/billing/print",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/appointment/checkin",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/doctorManagement",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/help",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/help/contact-us",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/help/dashboardInfo",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/help/manuals",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/help/tickets",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/help/tickets/:ticketId",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/help/tickets/new-ticket",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/help/videos",
+   "source": "routes/../routes/reception/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/insurance",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/list",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/list/:id",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/list/:patientId/edit",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/list/:patientId/edit/medicalHistory",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/reception/patientProfile",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/profile",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/tax-invoice",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/tax-invoice/allTaxInvoices",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/tax-invoice/patientBilling",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/reception/wardManagement",
+   "source": "routes/../routes/reception/ReceptionRoute.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/triage",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/triage/Managment",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/triage/addpatient",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/triage/addpatient/adult/:ptype",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/addpatient/child/:ptype",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/addpatient/neonate/:ptype",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/help",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/triage/list",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/abcd",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/gcs",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/non-trauma",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/trauma",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/type",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/vitals",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/zone",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/list/:id/zone-form",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/hospital-dashboard/triage/profile",
+   "source": "routes/../routes/triage/TriageRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/addDepartment",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/addOpdServices",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/addWard",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/addstaff",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/allDevices",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/allHub",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/help",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/help/contact-us",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/help/dashboardInfo",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/help/manuals",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/help/tickets",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/help/tickets/:ticketId",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/inpatient/admin/help/tickets/new-ticket",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/help/videos",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/insurance-providers",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/profile",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/inpatient/admin/template-management",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/login",
+   "source": "routes/routes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/alerts",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/help",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/help/contact-us",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/help/dashboardInfo",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/help/manuals",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/help/tickets",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/help/tickets/:ticketId",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/nurse/help/tickets/new-ticket",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/help/videos",
+   "source": "routes/nurse/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/managment",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/patientsList",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/nurse/patientsList/:id",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/nurse/patientsList/:patientId/edit",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/nurse/patientsList/:patientId/edit/medicalHistory",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/nurse/profile",
+   "source": "routes/nurse/NurseRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/addDepartment",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/addOpdServices",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/addWard",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/addstaff",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/allDevices",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/allHub",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/help",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/help/contact-us",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/help/dashboardInfo",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/help/manuals",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/help/tickets",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/help/tickets/:ticketId",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/outpatient/admin/help/tickets/new-ticket",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/help/videos",
+   "source": "routes/../routes/admin/../common/HelpRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/insurance-providers",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/profile",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/outpatient/admin/template-management",
+   "source": "routes/../routes/admin/AdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/privacy-policy",
+   "source": "routes/routes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/sadmin",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/sadmin/add-hospital",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/sadmin/add-hospital/:id",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/sadmin/add-hospital/form",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/sadmin/hospitals-billing",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/sadmin/tickets",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/sadmin/tickets/:id",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/sadmin/view-hospital",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/sadmin/view-hospital/:id",
+   "source": "routes/../routes/admin/SuperAdminRoutes.tsx",
+   "needs_record": true
+  },
+  {
+   "path": "/subscription-required",
+   "source": "routes/routes.tsx",
+   "needs_record": false
+  },
+  {
+   "path": "/terms-of-service",
+   "source": "routes/routes.tsx",
+   "needs_record": false
+  }
+ ]
+}

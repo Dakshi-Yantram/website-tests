@@ -291,6 +291,9 @@ class ExploreConfig:
     allow_read_post: tuple = ()          # regexes of POST paths the OPERATOR declares read-only (list/search endpoints)
     login_fn: object = None              # tests: callable(page, role, base_url, login_urls) -> (LoginResult-like, attempts)
     roles_override: dict = field(default_factory=dict)   # tests: name -> config.Role-like
+    routes_by_role: dict = field(default_factory=dict)   # role -> screen paths that must each be opened (python agent.py hims)
+    route_minutes: float = 20.0          # per role, for the screen-by-screen pass
+    anon_limit: int = 30                 # how many pages the logged-out access check opens
 
 
 @dataclass
@@ -304,6 +307,7 @@ class ExploreResult:
     blocked_writes: dict
     notes: list
     created: list = field(default_factory=list)
+    route_results: list = field(default_factory=list)   # {role, route, status, detail}
 
 
 class _RoleRun:
@@ -338,6 +342,7 @@ class Explorer:
         self.blocked_writes: dict = {}
         self.notes: list = []
         self.created: list = []
+        self.route_results: list = []
         self.sessions: dict = {}          # (app, role) -> in-memory storage_state (never written to disk)
         self.owner_pages: dict = {}       # (app, norm path) -> {role: headings}
         self.meta = {"run_id": self.run_id, "started": _now(), "mode": "autonomous read-only exploration",
@@ -428,7 +433,7 @@ class Explorer:
             f.id = f"BUG-{i:03d}" if f.severity in ("High", "Medium") else f"OBS-{i:03d}"
         for rec in self.pages:
             rec.findings = sum(1 for f in ordered if rec.role in f.role.split(", ") and f.app == rec.app and rec.path in f.pages)
-        return ExploreResult(self.meta, ordered, self.pages, self.outcomes, self.validations, self.dialogs, self.blocked_writes, self.notes, self.created)
+        return ExploreResult(self.meta, ordered, self.pages, self.outcomes, self.validations, self.dialogs, self.blocked_writes, self.notes, self.created, self.route_results)
 
     def _check_fill_allowed(self):
         """Fill mode creates records: every rule of the staging write gate must hold (raises SafetyBlocked otherwise)."""
@@ -576,6 +581,7 @@ class Explorer:
             mon.clear()
             rc.landing = page.url
             self._crawl(rc, role, out)
+            self._sweep_routes(rc, out)
         except Exception as e:
             out.status, out.reason = "PARTIAL", redact(f"explorer error: {type(e).__name__}: {(str(e).splitlines() or [''])[0][:200]}")
         finally:
@@ -688,6 +694,74 @@ class Explorer:
             out.status, out.reason = "PARTIAL", f"stopped at the {self.cfg.max_minutes:g} minute budget"
         elif rc.lost:
             out.status, out.reason = "PARTIAL", "session was lost and could not be restored"
+
+    # ------------------------------------------------------------------ screen-by-screen pass
+    def _route(self, rc, route, status, detail=""):
+        self.route_results.append({"app": rc.app, "role": rc.role, "route": route, "status": status, "detail": redact(detail)[:160]})
+
+    def _sweep_routes(self, rc, out):
+        """Open every screen listed for this role, one by one, with the same checks as the crawl.
+
+        A redirect is recorded (not reported as a bug): the app may simply not give this account that department."""
+        routes = list(self.cfg.routes_by_role.get(rc.role) or ())
+        if not routes:
+            return
+        rc.deadline = time.time() + self.cfg.route_minutes * 60
+        visited = {k.lower(): k for k in rc.visited}
+        for i, route in enumerate(routes, 1):
+            if rc.lost or time.time() >= rc.deadline:
+                self._route(rc, route, "NOT REACHED", "session lost" if rc.lost else "route time limit (--route-minutes)")
+                continue
+            if "/:" in route:
+                rx = re.compile("^" + "/".join("[^/]+" if s.startswith(":") else re.escape(s) for s in route.split("/")) + "$", re.I)
+                hit = next((k for low, k in visited.items() if rx.match(k) and low not in (r.lower() for r in routes)), None)
+                if hit:
+                    self._route(rc, route, "OPENED", hit)
+                else:
+                    self._route(rc, route, "NEEDS RECORD", "needs a real record id; no link to one was found")
+                continue
+            if route.lower() in visited:
+                self._route(rc, route, "OPENED", visited[route.lower()])
+                continue
+            self._say(f"{rc.role}: screen {i}/{len(routes)} {route}")
+            try:
+                self._open_route(rc, route, visited)
+            except Exception as e:
+                self._route(rc, route, "NOT REACHED", f"{type(e).__name__}: {(str(e).splitlines() or [''])[0][:100]}")
+        if any(r["role"] == rc.role and r["status"] == "NOT REACHED" for r in self.route_results):
+            out.status, out.reason = "PARTIAL", "some screens were not reached - see the feature report"
+
+    def _open_route(self, rc, route, visited):
+        url = rc.origin + route
+        rc.mon.clear()
+        b0 = len(rc.guard.blocked)
+        status, load_s, err = self._goto(rc, url)
+        if err and status is None:
+            self.add(rc, f"nav-error:{route}", "High", "navigation", f"Page failed to load: {route}", err, route, [err], self._repro(rc, route))
+            self._route(rc, route, "ERROR", err)
+            return
+        if self._logged_out(rc):
+            self._route(rc, route, "REDIRECTED", "sent to the login page")
+            rc.relogins = 0
+            self._relogin(rc)
+            return
+        key = norm_path(rc.page.url)
+        if key.lower() != route.lower():
+            self._route(rc, route, "REDIRECTED", f"sent to {key} (no access for this account, or a built-in redirect)")
+            return
+        rc.seen.add(key)
+        facts = rc.page.evaluate(PAGE_FACTS_JS)
+        rec = PageRecord(rc.app, rc.role, key, "screen list", redact(facts["title"])[:80], status, load_s, facts["textLen"],
+                         [redact(h)[:60] for h in facts["headings"][:6]], facts["forms"], facts["tables"], facts["inputs"], facts["buttons"],
+                         len(facts["tabs"]), facts["searchBoxes"])
+        self.pages.append(rec)
+        rc.visited[key] = facts["headings"]
+        visited[key.lower()] = key
+        self.owner_pages.setdefault((rc.app, key), {})[rc.role] = facts["headings"]
+        final = rc.page.url
+        self._check_page(rc, rec, facts, status, load_s, "screen list", b0)
+        self._interact(rc, rec, final, facts)
+        self._route(rc, route, "OPENED", key)
 
     def _goto(self, rc, url):
         page = rc.page
@@ -931,6 +1005,12 @@ class Explorer:
                 if m2:
                     method, url, reason = m2.groups()
                     api = norm_path(url)
+                    if "ERR_BLOCKED_BY_ORB" in reason:       # cross-origin file (usually an image) that did not load: one finding per site
+                        host = urlsplit(url).netloc
+                        self.add(rc, f"orb:{host}", "Low", "external-resource", f"Files from {host} did not load",
+                                 "The browser blocked files from another site, usually because the link no longer returns an image.",
+                                 path, [f"{method} {host}{api}"], repro)
+                        continue
                     self.add(rc, f"netfail:{method}:{api}", "Medium", "network-failure", f"{method} {api} failed ({reason})",
                              f"A request could not be completed{label}.", path, [f"{method} {urlsplit(url).netloc}{api}: {reason}"], repro)
         for c in list(rc.mon.console):
@@ -1381,8 +1461,8 @@ class Explorer:
         try:
             page = ctx.new_page()
             page.set_default_timeout(15000)
-            rc = _RoleRun(app, "anonymous", base, origin, ctx, page, guard, PageMonitor(page), time.time() + 240)
-            for path, headings in list(targets.items())[:30]:
+            rc = _RoleRun(app, "anonymous", base, origin, ctx, page, guard, PageMonitor(page), time.time() + max(240, 8 * self.cfg.anon_limit))
+            for path, headings in list(targets.items())[:self.cfg.anon_limit]:
                 if time.time() > rc.deadline:
                     break
                 if ":id" in path:
