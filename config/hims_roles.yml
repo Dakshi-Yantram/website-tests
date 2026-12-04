@@ -1,0 +1,31 @@
+# Which screens each Hospital test role is expected to open. `python agent.py hims` visits every screen under these
+# prefixes for that role. Edit to match your test accounts' departments (the app decides access by role + scope).
+# A role is only run when its *_EMAIL / *_PASSWORD are set (names: see .env.example).
+shared:
+  - /hospital-dashboard
+  - /privacy-policy
+  - /terms-of-service
+roles:
+  reception:
+    - /hospital-dashboard/reception
+  doctor:
+    - /hospital-dashboard/opd
+    - /hospital-dashboard/inpatient
+    - /hospital-dashboard/emergency-red
+    - /hospital-dashboard/emergency-yellow
+    - /hospital-dashboard/emergency-green
+    - /hospital-dashboard/triage
+    - /hospital-dashboard/ot
+  nurse_hospital:
+    - /nurse
+  lab:
+    - /hospital-dashboard/pathology
+  radiology:
+    - /hospital-dashboard/radiology
+  pharmacy:
+    - /hospital-dashboard/pharmacy
+  hospital_admin:
+    - /inpatient/admin
+    - /outpatient/admin
+  super_admin:
+    - /sadmin

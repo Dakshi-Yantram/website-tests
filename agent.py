@@ -9,6 +9,7 @@
   python agent.py revoke --id ID --by NAME --reason TEXT
   python agent.py inventory                      draft / approved / unapproved / changed + last result
   python agent.py auto --app hospital            AUTONOMOUS: logs in, explores, tests, writes a bug report (no workflow files needed)
+  python agent.py hims [--frontend PATH --backend PATH] [--list-only]   HOSPITAL: every screen, per role, feature report
   python agent.py run --env NAME [--dry-run | --read-only] [--app A] [--workflow ID]
   python agent.py verify-env --env NAME --app A
   python agent.py preflight --env NAME --app A [--online] [--source frontend=PATH --source backend=PATH] [--json]
@@ -20,6 +21,7 @@ Exit codes: 0 ok | 1 test FAIL (auto: a bug at/above --fail-on) | 2 invalid inpu
 import argparse
 import json
 import os
+from datetime import datetime
 import sys
 from pathlib import Path
 
@@ -562,6 +564,78 @@ def cmd_auto(a):
     return 1 if any(SEV_RANK[f.severity] <= gate for f in result.findings) else 0
 
 
+def cmd_hims(a):
+    """Hospital full-screen test: list every feature from the source, open each screen per role, report what failed and what was not tested."""
+    from qa_agent import explore_report, hims_catalog, hims_report
+    from qa_agent.explorer import Explorer, ExploreConfig, SEV_RANK
+    try:
+        cat = hims_catalog.build(a.frontend, a.backend)
+        role_map = hims_catalog.load_role_map(a.roles_file)
+    except (OSError, ValueError) as e:
+        say(f"CANNOT READ THE FEATURE LIST: {e}")
+        return 2
+    if not cat["screens"]:
+        say("No screens found: pass --frontend PATH_TO_HOSPITAL_FRONTEND")
+        return 2
+    run_id = os.getenv("RUN_ID", "") or datetime.now().strftime("%Y%m%d%H%M%S")
+    out_dir = Path(a.report_dir) if a.report_dir else ART / "reports"
+    say(f"{len(cat['screens'])} screens ({cat['screens_from']}); {len(cat['endpoints'])} backend endpoints")
+    coverage = hims_catalog.spec_coverage(cat["screens"])
+    if a.list_only:
+        try:
+            paths = hims_report.write(cat, role_map, coverage, None, out_dir, run_id)
+        except SensitiveDataError as e:
+            say(f"REPORT WITHHELD (fail closed): {e}")
+            return 3
+        say("Nothing was opened in a browser (--list-only).")
+        say(f"Feature list: {paths['md']}")
+        say(f"Excel/CSV:    {paths['csv']}")
+        return 0
+    try:
+        env = _make_env(a)
+    except SafetyBlocked as e:
+        say(f"BLOCKED (fail closed): {e}")
+        return 2
+    base = (env.base_urls.get("hospital") if env else None) or os.getenv("HOSPITAL_URL") or LEGACY_URLS["hospital"][1]
+    base = kv_pairs(a.base_url, "--base-url").get("hospital", base)
+    routes = hims_catalog.routes_for_roles(cat["screens"], role_map)
+    shared = hims_catalog.load_shared(a.roles_file)
+    routes = {r: paths + [s for s in shared if s not in paths] for r, paths in routes.items()}
+    cfg = ExploreConfig(apps=("hospital",), base_urls={"hospital": base}, env=env, roles=tuple(a.role or tuple(role_map)),
+                        routes_by_role=routes, route_minutes=a.route_minutes, max_pages=a.max_pages, max_minutes=a.max_minutes,
+                        headless=not a.headed, screenshots=a.screenshots, artifacts_dir=ART, run_id=run_id,
+                        anon_limit=len(cat["screens"]), allow_read_post=tuple(a.allow_read_post or ()))
+    say(f"Read-only test of {base} - every write request is blocked after login. This can take a long time.")
+    try:
+        result = Explorer(cfg).run()
+    except SafetyBlocked as e:
+        say(f"BLOCKED (fail closed): {e}")
+        return 2
+    except Exception as e:
+        say(f"RUN STOPPED: {type(e).__name__}: {redact(str(e))[:400]}")
+        return 5
+    try:
+        bug_paths = explore_report.write_reports(result, out_dir, ART / "reports" / "screenshots")
+        paths = hims_report.write(cat, role_map, coverage, result, out_dir, run_id)
+    except SensitiveDataError as e:
+        say(f"REPORT WITHHELD (fail closed): {e}")
+        return 3
+    say("Screens: " + ", ".join(f"{v} {k}" for k, v in paths["counts"].items()))
+    for r in result.roles:
+        say(f"  hospital/{r.role}: {r.status}" + (f" - {r.reason}" if r.reason else ""))
+    say(f"Bug report:     {bug_paths['html']}")
+    say(f"Feature report: {paths['md']}")
+    say(f"Excel/CSV:      {paths['csv']}")
+    head, hint, _ = explore_report.verdict(result)
+    say(f"VERDICT: {head}")
+    if hint == "blocked" or not any(r.pages for r in result.roles):
+        return 4
+    gate = SEV_RANK[a.fail_on.capitalize()]
+    if any(SEV_RANK[f.severity] <= gate for f in result.findings):
+        return 1
+    return 5 if paths["untested"] else 0
+
+
 def cmd_login_check(a):
     """Diagnose a login that fails or times out: shows what the agent finds on the page, what it clicks, and every network call."""
     import config
@@ -747,6 +821,25 @@ def build_parser():
     au.add_argument("--ai-goal", help="what the AI tester should focus on, in plain English")
     au.add_argument("--ai-page-text", action="store_true", help="also send a short redacted text snippet of each page to the model (default: labels and headings only)")
     au.set_defaults(fn=cmd_auto)
+
+    hm = sub.add_parser("hims", help="HOSPITAL full-screen test: every screen, per role, read-only, with a feature-by-feature report")
+    hm.add_argument("--frontend", help="path to the HospitalDashboard frontend checkout (re-reads the screen list)")
+    hm.add_argument("--backend", help="path to the HospitalBackend checkout (adds the endpoint list)")
+    hm.add_argument("--list-only", action="store_true", help="only list features and workflow coverage; no browser, no login")
+    hm.add_argument("--env")
+    hm.add_argument("--env-file")
+    hm.add_argument("--base-url", action="append", help="hospital=URL")
+    hm.add_argument("--role", action="append", help="only this role (repeatable)")
+    hm.add_argument("--roles-file", help="default: config/hims_roles.yml")
+    hm.add_argument("--max-pages", type=int, default=40)
+    hm.add_argument("--max-minutes", type=float, default=10.0, help="menu crawl budget per role")
+    hm.add_argument("--route-minutes", type=float, default=20.0, help="screen-by-screen budget per role")
+    hm.add_argument("--screenshots", choices=["auto", "off", "masked"], default="auto")
+    hm.add_argument("--allow-read-post", action="append", help="regex of POST paths you know are read-only")
+    hm.add_argument("--fail-on", choices=["high", "medium", "low", "info"], default="high")
+    hm.add_argument("--headed", action="store_true")
+    hm.add_argument("--report-dir")
+    hm.set_defaults(fn=cmd_hims)
 
     lc = sub.add_parser("login-check", help="diagnose a failing login: shows the fields/button the agent finds and every network call")
     lc.add_argument("--app", choices=list(APPS), required=True)
